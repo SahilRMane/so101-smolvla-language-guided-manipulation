@@ -108,3 +108,7 @@ hf download Sah1lMane/smolvla_so101_pick3 --local-dir outputs/smolvla_pick3_v2/p
 
 The calibration files are not included, because they are specific to our two arms. Calibrate
 your own arms with `calibrate.sh`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
