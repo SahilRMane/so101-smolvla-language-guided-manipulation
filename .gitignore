@@ -1,0 +1,13 @@
+# Large artefacts: datasets, checkpoints, transfer archives (too big for GitHub)
+/data/
+/outputs/
+/upload/
+*.tar
+scripts.zip
+
+# Duplicate of results/successful.mp4
+/successful.mp4
+
+# Local working files
+/logs/
+__pycache__/
