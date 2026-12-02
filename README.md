@@ -89,8 +89,22 @@ bash scripts/cloud_train.sh train            # or on a cloud GPU
   C-to-C was not. If ROS is sourced in `~/.bashrc`, `unset PYTHONPATH` first
   (`config.sh` does this).
 
-## What is not in this repository
+## Dataset and models
 
-The dataset (about 640 MB) and the model checkpoints (about 870 MB each) are too large for
-GitHub, and the calibration files are specific to our two arms. Record your own episodes with
-`record.sh` and calibrate your own arms with `calibrate.sh`.
+Both are on the Hugging Face Hub, because they are too large for GitHub:
+
+| | Link |
+|---|---|
+| Dataset, 93 episodes | [Sah1lMane/so101_pick_three](https://huggingface.co/datasets/Sah1lMane/so101_pick_three) |
+| Model 2 (93 episodes, 5000 steps) | [Sah1lMane/smolvla_so101_pick3](https://huggingface.co/Sah1lMane/smolvla_so101_pick3) |
+| Model 1 (44 episodes, 3000 steps) | [Sah1lMane/smolvla_so101_pick3_v1](https://huggingface.co/Sah1lMane/smolvla_so101_pick3_v1) |
+
+```bash
+source scripts/config.sh
+hf download Sah1lMane/so101_pick_three --repo-type dataset --local-dir data/local/so101_pick_three
+hf download Sah1lMane/smolvla_so101_pick3 --local-dir outputs/smolvla_pick3_v2/pretrained_model
+./scripts/run_policy.sh orange 30
+```
+
+The calibration files are not included, because they are specific to our two arms. Calibrate
+your own arms with `calibrate.sh`.
